@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مُبدع AI</title>
+<meta name="description" content="تطبيق كتصاوب بيه الصور والفيديوهات بالذكاء الاصطناعي من الكتابة ومن الصور.">
+<meta name="theme-color" content="#0f0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f7f7fb,#0f0f14);
+  --card:light-dark(#ffffff,#1b1b24);
+  --soft:light-dark(#eceef6,#262633);
+  --ink:light-dark(#15151c,#f1f1f6);
+  --mute:light-dark(#5d6070,#a3a5b6);
+  --a1:#4f7cff;--a2:#b05cff;--a3:#ff5c8a;
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+  --r:22px;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 10px) 14px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+header h1{margin:0;font-size:22px;font-weight:700;flex:1;display:flex;align-items:center;gap:8px}
+header h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:30px;height:30px;border-radius:9px}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.ib svg{width:22px;height:22px}
+nav{display:flex;gap:6px;padding:0 14px 8px}
+nav button{flex:1;height:40px;border-radius:999px;background:var(--soft);font-weight:500;color:var(--mute)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:8px 14px 16px}
+.hero{padding:22px 4px 8px}
+.hero h2{margin:0 0 6px;font-size:clamp(30px,8vw,44px);line-height:1.08;font-weight:700}
+.hero h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mute)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.ideas button{text-align:start;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--soft);min-height:84px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ideas b{font-size:15px}
+.ideas small{color:var(--mute)}
+.msg{margin:14px 0;display:flex;flex-direction:column;gap:8px}
+.me{align-self:flex-start;max-width:88%;background:var(--soft);padding:10px 14px;border-radius:18px 18px 18px 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me img{display:block;max-width:140px;border-radius:12px;margin-bottom:6px}
+.ai{display:flex;gap:10px;align-items:flex-start}
+.ai .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.ai .body{flex:1;display:flex;flex-direction:column;gap:8px}
+.media{width:100%;border-radius:var(--r);display:block;background:var(--soft)}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.err{color:#ff5c6c;background:color-mix(in srgb,#ff5c6c 12%,transparent);padding:10px 12px;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button,.acts a{height:40px;padding:0 14px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;gap:6px;font-size:14px;color:inherit;text-decoration:none}
+.acts svg{width:18px;height:18px}
+.load{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.shimmer{width:100%;aspect-ratio:1;border-radius:var(--r);background:linear-gradient(100deg,var(--soft) 30%,color-mix(in srgb,var(--a2) 25%,var(--soft)) 50%,var(--soft) 70%);background-size:300% 100%;animation:sh 1.6s linear infinite}
+.shimmer.v{aspect-ratio:16/9}
+@keyframes sh{to{background-position:-150% 0}}
+.dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--a2);animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+footer{position:sticky;bottom:0;z-index:5;padding:8px 12px calc(var(--sb) + 10px);background:linear-gradient(transparent,var(--bg) 22%)}
+.composer{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--soft);border-radius:28px;padding:8px;box-shadow:0 8px 30px rgb(0 0 0 / .12)}
+.modes{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.modes button{flex:none;height:36px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:14px;display:flex;align-items:center;gap:6px}
+.modes button[aria-pressed=true]{background:var(--grad);color:#fff}
+.modes svg{width:16px;height:16px}
+.att{display:flex;gap:8px;padding:0 4px 8px;flex-wrap:wrap}
+.att:empty{display:none}
+.chip{position:relative;width:64px;height:64px}
+.chip img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.chip button{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;line-height:1}
+.row{display:flex;align-items:flex-end;gap:6px}
+textarea{flex:1;resize:none;border:0;background:transparent;font-size:16px;padding:10px 6px;max-height:160px;outline:none}
+.send{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.4}
+.send svg{width:22px;height:22px;transform:scaleX(-1)}
+.opts{display:flex;gap:6px;align-items:center;padding:6px 4px 0;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.opts select{height:32px;border-radius:999px;border:1px solid var(--soft);background:var(--bg);padding:0 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-top:8px}
+.grid figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--soft);aspect-ratio:1}
+.grid img,.grid video{width:100%;height:100%;object-fit:cover;display:block}
+.grid figure button{position:absolute;inset:0;width:100%}
+.grid .tag{position:absolute;bottom:6px;right:6px;background:rgb(0 0 0 / .6);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;pointer-events:none}
+.empty{text-align:center;color:var(--mute);padding:60px 10px}
+dialog{border:0;border-radius:26px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(3px)}
+.dlg{padding:20px;display:flex;flex-direction:column;gap:14px}
+.dlg h3{margin:0;font-size:22px}
+.dlg label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.dlg input,.dlg select{height:48px;border-radius:14px;border:1px solid var(--soft);background:var(--bg);padding:0 12px;font-size:16px}
+.dlg input[type=password],.dlg input.ltr{direction:ltr;text-align:left}
+.dlg p{margin:0;font-size:14px;color:var(--mute)}
+.dlg a{color:var(--a1)}
+.btn{height:48px;border-radius:14px;background:var(--grad);color:#fff;font-weight:700}
+.btn2{height:48px;border-radius:14px;background:var(--soft);font-weight:500}
+.btns{display:flex;gap:8px}.btns>*{flex:1}
+.viewer{width:min(900px,96vw);background:#000}
+.viewer .dlg{padding:10px}
+.viewer img,.viewer video{max-width:100%;max-height:70vh;margin:0 auto;display:block;border-radius:14px}
+.viewer p{color:#ccc;font-size:14px;margin:0;white-space:pre-wrap}
+.viewer .acts button,.viewer .acts a{background:#222;color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 150px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><img class="logo" src="icons/icon-192.png" alt=""> <b>مُبدع</b> AI</h1>
+  <button class="ib" id="newBtn" aria-label="محادثة جديدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="ib" id="setBtn" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<nav>
+  <button id="tabChat" aria-pressed="true">الإبداع</button>
+  <button id="tabGal" aria-pressed="false">الأرشيف</button>
+</nav>
+
+<main>
+  <section id="chat">
+    <div class="hero" id="hero">
+      <h2>شنو بغيتي <span>تصاوب</span> اليوم؟</h2>
+      <p>كتب الفكرة ديالك، ولا زيد صورة من التليفون، وخلي الذكاء الاصطناعي يخدم.</p>
+      <div class="ideas" id="ideas"></div>
+    </div>
+    <div id="feed"></div>
+  </section>
+  <section id="gal" hidden>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="galEmpty" hidden>مازال ما صاوبتي والو. رجع لـ"الإبداع" وبدا 🎨</div>
+  </section>
+</main>
+
+<footer id="foot">
+  <div class="composer">
+    <div class="modes" id="modes"></div>
+    <div class="att" id="att"></div>
+    <div class="row">
+      <button class="ib" id="addImg" aria-label="زيد صورة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <textarea id="prompt" rows="1" placeholder="وصف الصورة اللي بغيتي…"></textarea>
+      <button class="send" id="send" aria-label="صيفط"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg></button>
+    </div>
+    <div class="opts">
+      <span>المقاس:</span>
+      <select id="ratio" aria-label="المقاس"></select>
+      <span id="durWrap" hidden>المدة:
+        <select id="dur" aria-label="المدة"><option value="4">4 ث</option><option value="6">6 ث</option><option value="8" selected>8 ث</option></select>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="setDlg">
+  <form class="dlg" method="dialog" id="setForm">
+    <h3>الإعدادات</h3>
+    <label>مفتاح Gemini API
+      <input type="password" id="key" autocomplete="off" placeholder="AIza…">
+    </label>
+    <p>جيب المفتاح فابور من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. كيتسجل غير فهاد التليفون، وما كيتصيفط لحتى بلاصة من غير Google.</p>
+    <label>موديل الصور
+      <select id="imgModel"></select>
+    </label>
+    <label>موديل الفيديو
+      <select id="vidModel"></select>
+    </label>
+    <label>موديل آخر (اختياري، إلا خرج شي موديل جديد)
+      <input class="ltr" id="customImg" placeholder="مثلاً gemini-3-pro-image-preview">
+    </label>
+    <p>⚠️ الفيديو (Veo) خلاص فـ Google، وخاص يكون عندك Billing مفعل فالحساب ديال AI Studio.</p>
+    <div class="btns"><button class="btn2" value="cancel" type="button" id="setCancel">رجوع</button><button class="btn" id="setSave" value="ok">سجل</button></div>
+    <button class="btn2" type="button" id="clearAll">مسح الأرشيف كامل</button>
+  </form>
+</dialog>
+
+<dialog id="viewDlg" class="viewer">
+  <div class="dlg">
+    <div id="viewBox"></div>
+    <p id="viewTxt"></p>
+    <div class="acts" id="viewActs"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const API = 'https://generativelanguage.googleapis.com/v1beta/';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {
+  get(k, d) { try { return localStorage.getItem(k) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, v) } catch {} }
+};
+
+const IC = {
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4 10l5 3.6L7.6 20 12 16.5 16.4 20 15 13.6 20 10l-6.1-1.2z"/></svg>',
+  vid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m22 8-6 4 6 4z"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>',
+  sh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  re: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16m0 5v-5h5"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>'
+};
+
+const MODES = [
+  { id: 'img', label: 'صورة', icon: IC.img, ph: 'وصف الصورة اللي بغيتي…' },
+  { id: 'edit', label: 'بدل صورة', icon: IC.edit, ph: 'زيد صورة وقول شنو نبدل فيها…' },
+  { id: 'vid', label: 'فيديو', icon: IC.vid, ph: 'وصف الفيديو، ولا زيد صورة باش نحركها…' }
+];
+const IMG_MODELS = [
+  ['gemini-2.5-flash-image', 'Nano Banana (سريع)'],
+  ['gemini-3-pro-image-preview', 'Nano Banana Pro (جودة عالية)']
+];
+const VID_MODELS = [
+  ['veo-3.1-fast-generate-preview', 'Veo 3.1 Fast (أرخص وأسرع)'],
+  ['veo-3.1-generate-preview', 'Veo 3.1 (جودة عالية + صوت)'],
+  ['veo-3.0-generate-001', 'Veo 3'],
+  ['veo-2.0-generate-001', 'Veo 2']
+];
+const IMG_RATIOS = ['1:1', '9:16', '16:9', '3:4', '4:3'];
+const VID_RATIOS = ['9:16', '16:9'];
+const IDEAS = [
+  ['صورة', 'img', 'قطة لابسة جلابة مغربية، كتشرب أتاي فسطح دار فشفشاون، ضو الغروب، ستايل واقعي'],
+  ['صورة', 'img', 'ملصق سينمائي لمدينة مراكش فالمستقبل، بنايات طائرة وجامع الفنا بالنيون'],
+  ['بدل صورة', 'edit', 'رد هاد الصورة بستايل الرسوم المتحركة'],
+  ['فيديو', 'vid', 'درون كتطير فوق الصحرا ديال مرزوكة فالفجر، قافلة ديال الجمال، حركة سينمائية بطيئة']
+];
+
+let mode = 'img';
+let atts = []; // {mime, b64, url}
+let busy = false;
+
+/* ---------- IndexedDB gallery ---------- */
+let dbp;
+function db() {
+  return dbp ||= new Promise((res, rej) => {
+    const r = indexedDB.open('mobdi3', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('items', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function dbDo(mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction('items', mode), s = t.objectStore('items');
+    const r = fn(s);
+    t.oncomplete = () => res(r && r.result);
+    t.onerror = () => rej(t.error);
+  });
+}
+const saveItem = it => dbDo('readwrite', s => s.put(it)).catch(() => {});
+const delItem = id => dbDo('readwrite', s => s.delete(id));
+const allItems = () => dbDo('readonly', s => s.getAll()).catch(() => []);
+
+/* ---------- UI helpers ---------- */
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2400);
+}
+function fillSelect(sel, opts, val) {
+  sel.innerHTML = opts.map(o => Array.isArray(o) ? `<option value="${esc(o[0])}">${esc(o[1])}</option>` : `<option>${esc(o)}</option>`).join('');
+  if (val && [...sel.options].some(o => o.value === val)) sel.value = val;
+}
+function renderModes() {
+  $('#modes').innerHTML = MODES.map(m => `<button data-m="${m.id}" aria-pressed="${m.id === mode}">${m.icon}${m.label}</button>`).join('');
+  const m = MODES.find(x => x.id === mode);
+  $('#prompt').placeholder = m.ph;
+  const isV = mode === 'vid';
+  fillSelect($('#ratio'), isV ? VID_RATIOS : IMG_RATIOS, ls.get(isV ? 'vratio' : 'iratio', isV ? '9:16' : '1:1'));
+  $('#durWrap').hidden = !isV;
+}
+function renderAtts() {
+  $('#att').innerHTML = atts.map((a, i) => `<div class="chip"><img src="${a.url}" alt=""><button data-i="${i}" aria-label="حيد">×</button></div>`).join('');
+}
+function renderIdeas() {
+  $('#ideas').innerHTML = IDEAS.map((x, i) => `<button data-i="${i}"><b>${esc(x[0])}</b><small>${esc(x[2])}</small></button>`).join('');
+}
+function autoGrow() { const t = $('#prompt'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 160) + 'px'; }
+function scrollEnd() { requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })); }
+
+/* ---------- image helpers ---------- */
+function fileToAtt(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const u = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 2048, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      const data = c.toDataURL('image/jpeg', 0.92);
+      res({ mime: 'image/jpeg', b64: data.split(',')[1], url: data });
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('ما قدرتش نقرا الصورة')); };
+    img.src = u;
+  });
+}
+function b64ToBlob(b64, mime) {
+  const bin = atob(b64), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new Blob([a], { type: mime });
+}
+function blobToAtt(blob) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res({ mime: blob.type || 'image/png', b64: r.result.split(',')[1], url: r.result });
+    r.readAsDataURL(blob);
+  });
+}
+
+/* ---------- API ---------- */
+function key() { return ls.get('key', '').trim(); }
+async function api(path, body, signal) {
+  const r = await fetch(API + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'x-goog-api-key': key(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    signal
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(explain(r.status, j?.error?.message || r.statusText));
+  return j;
+}
+function explain(status, msg) {
+  if (status === 400 && /API key/i.test(msg)) return 'المفتاح ديال API ماشي صحيح. شوف الإعدادات.\n' + msg;
+  if (status === 403) return 'ما عندكش الصلاحية لهاد الموديل (ممكن خاص Billing).\n' + msg;
+  if (status === 404) return 'الموديل ما كاينش. جرب موديل آخر من الإعدادات.\n' + msg;
+  if (status === 429) return 'وصلتي للحد ديال الاستعمال. تسنى شوية ولا فعل Billing.\n' + msg;
+  return `خطأ (${status}): ${msg}`;
+}
+function imgModel() { return ls.get('customImg', '').trim() || ls.get('imgModel', IMG_MODELS[0][0]); }
+function vidModel() { return ls.get('vidModel', VID_MODELS[0][0]); }
+
+async function genImage(prompt, images, ratio) {
+  const parts = images.map(a => ({ inlineData: { mimeType: a.mime, data: a.b64 } }));
+  if (prompt) parts.push({ text: prompt });
+  const body = {
+    contents: [{ role: 'user', parts }],
+    generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: ratio } }
+  };
+  const j = await api(`models/${encodeURIComponent(imgModel())}:generateContent`, body);
+  const out = { images: [], text: '' };
+  const cand = j.candidates?.[0];
+  for (const p of cand?.content?.parts || []) {
+    const d = p.inlineData || p.inline_data;
+    if (d?.data) out.images.push({ mime: d.mimeType || d.mime_type || 'image/png', b64: d.data });
+    else if (p.text && !p.thought) out.text += p.text;
+  }
+  if (!out.images.length && !out.text) {
+    const why = j.promptFeedback?.blockReason || cand?.finishReason || 'ما رجع والو';
+    throw new Error('الموديل ما صاوبش الصورة (' + why + '). بدل الوصف وعاود.');
+  }
+  return out;
+}
+
+async function genVideo(prompt, image, ratio, dur, onTick) {
+  const inst = { prompt };
+  if (image) inst.image = { bytesBase64Encoded: image.b64, mimeType: image.mime };
+  const params = { aspectRatio: ratio };
+  if (dur) params.durationSeconds = Number(dur);
+  let op;
+  try {
+    op = await api(`models/${encodeURIComponent(vidModel())}:predictLongRunning`, { instances: [inst], parameters: params });
+  } catch (e) {
+    if (/duration/i.test(e.message)) { // some models only accept fixed durations
+      delete params.durationSeconds;
+      op = await api(`models/${encodeURIComponent(vidModel())}:predictLongRunning`, { instances: [inst], parameters: params });
+    } else throw e;
+  }
+  const t0 = Date.now();
+  while (!op.done) {
+    await new Promise(r => setTimeout(r, 8000));
+    onTick(Math.round((Date.now() - t0) / 1000));
+    op = await api(op.name);
+    if (Date.now() - t0 > 15 * 60 * 1000) throw new Error('طولات بزاف. عاود من بعد.');
+  }
+  if (op.error) throw new Error(op.error.message || 'وقع مشكل فالفيديو');
+  const r = op.response || {};
+  const gv = r.generateVideoResponse || r;
+  const sample = gv.generatedSamples?.[0] || gv.generatedVideos?.[0] || gv.videos?.[0];
+  const v = sample?.video || sample;
+  if (v?.bytesBase64Encoded) return { blob: b64ToBlob(v.bytesBase64Encoded, v.mimeType || 'video/mp4') };
+  if (!v?.uri) {
+    const why = gv.raiMediaFilteredReasons?.join(' ') || 'الفيديو تحبس من طرف الفلتر ديال الأمان.';
+    throw new Error('ما خرجش الفيديو: ' + why);
+  }
+  try {
+    const res = await fetch(v.uri, { headers: { 'x-goog-api-key': key() } });
+    if (!res.ok) throw 0;
+    return { blob: await res.blob() };
+  } catch {
+    const u = v.uri + (v.uri.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(key());
+    return { link: u };
+  }
+}
+
+/* ---------- feed ---------- */
+function addMsg(prompt, images, label) {
+  $('#hero').hidden = true;
+  const el = document.createElement('div');
+  el.className = 'msg';
+  el.innerHTML = `<div class="me">${images.map(a => `<img src="${a.url}" alt="">`).join('')}${label ? `<small style="opacity:.7">${esc(label)}</small><br>` : ''}${esc(prompt)}</div>
+    <div class="ai"><div class="av">م</div><div class="body"></div></div>`;
+  $('#feed').append(el);
+  scrollEnd();
+  return el.querySelector('.body');
+}
+function actsHtml(item) {
+  return `<div class="acts">
+    <button data-a="dl" data-id="${item.id}">${IC.dl}حمّل</button>
+    <button data-a="share" data-id="${item.id}">${IC.sh}بارطاجي</button>
+    ${item.type === 'image' ? `<button data-a="edit" data-id="${item.id}">${IC.edit}بدل فيها</button><button data-a="anim" data-id="${item.id}">${IC.vid}حركها</button>` : ''}
+    <button data-a="again" data-id="${item.id}">${IC.re}عاود</button>
+  </div>`;
+}
+const urls = new Map();
+function urlOf(item) {
+  if (!urls.has(item.id)) urls.set(item.id, URL.createObjectURL(item.blob));
+  return urls.get(item.id);
+}
+const cache = new Map();
+function mediaHtml(item, ctrl = true) {
+  return item.type === 'video'
+    ? `<video class="media" src="${urlOf(item)}" ${ctrl ? 'controls' : 'muted'} playsinline loop></video>`
+    : `<img class="media" src="${urlOf(item)}" alt="${esc(item.prompt)}">`;
+}
+
+async function run(prompt, images, m, opts = {}) {
+  if (busy) return;
+  if (!key()) { openSettings(); toast('خاصك تحط المفتاح ديال API أولاً'); return; }
+  if (!prompt && !images.length) { toast('كتب شي وصف'); return; }
+  if (m === 'edit' && !images.length) { toast('زيد صورة باش نبدل فيها'); $('#file').click(); return; }
+  busy = true; $('#send').disabled = true;
+  const ratio = opts.ratio || $('#ratio').value, dur = opts.dur || $('#dur').value;
+  const label = MODES.find(x => x.id === m).label + ' · ' + ratio;
+  const body = addMsg(prompt, images, label);
+  const isV = m === 'vid';
+  body.innerHTML = `<div class="shimmer ${isV ? 'v' : ''}"></div><div class="load"><span class="dots"><i></i><i></i><i></i></span><span class="st">${isV ? 'كنصاوب الفيديو… هادشي كياخد بين 1 و 5 دقايق' : 'كنصاوب الصورة…'}</span></div>`;
+  const st = body.querySelector('.st');
+  const base = { prompt, mode: m, ratio, dur, src: images.map(a => ({ mime: a.mime, b64: a.b64 })) };
+  try {
+    if (isV) {
+      const r = await genVideo(prompt, images[0], ratio, dur, s => st.textContent = `كنصاوب الفيديو… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+      if (r.link) {
+        body.innerHTML = `<div class="txt">الفيديو واجد ✅ ولكن المتصفح ما خلانيش نحملو هنا.</div><div class="acts"><a href="${esc(r.link)}" target="_blank" rel="noopener">${IC.dl}حل الفيديو</a></div>`;
+      } else {
+        const item = { ...base, id: crypto.randomUUID(), type: 'video', blob: r.blob, t: Date.now() };
+        cache.set(item.id, item); await saveItem(item);
+        body.innerHTML = mediaHtml(item) + actsHtml(item);
+      }
+    } else {
+      const r = await genImage(prompt, images, ratio);
+      let h = '';
+      for (const im of r.images) {
+        const item = { ...base, id: crypto.randomUUID(), type: 'image', blob: b64ToBlob(im.b64, im.mime), t: Date.now() };
+        cache.set(item.id, item); await saveItem(item);
+        h += mediaHtml(item) + actsHtml(item);
+      }
+      if (r.text) h += `<div class="txt">${esc(r.text)}</div>`;
+      body.innerHTML = h;
+    }
+  } catch (e) {
+    body.innerHTML = `<div class="err">${esc(e.name === 'TypeError' ? 'ما كاينش الأنترنيت ولا الطلب تحبس. تأكد من الكونكسيون وعاود.' : e.message)}</div>
+      <div class="acts"><button data-a="retry">${IC.re}عاود</button></div>`;
+    body.querySelector('[data-a=retry]').onclick = () => { body.closest('.msg').remove(); run(prompt, images, m, opts); };
+  } finally {
+    busy = false; $('#send').disabled = false; scrollEnd();
+  }
+}
+
+async function getItem(id) {
+  if (cache.has(id)) return cache.get(id);
+  const it = await dbDo('readonly', s => s.get(id));
+  if (it) cache.set(id, it);
+  return it;
+}
+function extOf(it) { return it.type === 'video' ? 'mp4' : (it.blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg'); }
+async function act(a, id) {
+  const it = await getItem(id);
+  if (!it) return;
+  if (a === 'dl') {
+    const l = document.createElement('a');
+    l.href = urlOf(it); l.download = `mobdi3-${it.t}.${extOf(it)}`;
+    document.body.append(l); l.click(); l.remove();
+  } else if (a === 'share') {
+    const f = new File([it.blob], `mobdi3-${it.t}.${extOf(it)}`, { type: it.blob.type });
+    if (navigator.canShare?.({ files: [f] })) {
+      try { await navigator.share({ files: [f], text: it.prompt }); } catch {}
+    } else toast('البارطاج ما خدامش فهاد المتصفح، حمّل الملف');
+  } else if (a === 'edit' || a === 'anim') {
+    atts = [await blobToAtt(it.blob)];
+    setMode(a === 'edit' ? 'edit' : 'vid');
+    renderAtts(); showTab('chat'); $('#viewDlg').open && $('#viewDlg').close();
+    $('#prompt').focus();
+  } else if (a === 'again') {
+    $('#viewDlg').open && $('#viewDlg').close(); showTab('chat');
+    const imgs = (it.src || []).map(s => ({ ...s, url: `data:${s.mime};base64,${s.b64}` }));
+    run(it.prompt, imgs, it.mode || (it.type === 'video' ? 'vid' : 'img'), { ratio: it.ratio, dur: it.dur });
+  } else if (a === 'del') {
+    await delItem(id); cache.delete(id); $('#viewDlg').close(); renderGallery(); toast('تمسح');
+  }
+}
+
+/* ---------- gallery ---------- */
+async function renderGallery() {
+  const items = (await allItems()).sort((a, b) => b.t - a.t);
+  items.forEach(i => cache.set(i.id, i));
+  $('#galEmpty').hidden = items.length > 0;
+  $('#grid').innerHTML = items.map(i => `<figure>${mediaHtml(i, false)}${i.type === 'video' ? '<span class="tag">فيديو</span>' : ''}<button data-open="${i.id}" aria-label="حل"></button></figure>`).join('');
+}
+async function openView(id) {
+  const it = await getItem(id);
+  $('#viewBox').innerHTML = mediaHtml(it);
+  $('#viewTxt').textContent = it.prompt;
+  $('#viewActs').innerHTML = actsHtml(it).replace('<div class="acts">', '').replace(/<\/div>\s*$/, '') + `<button data-a="del" data-id="${it.id}">${IC.del}مسح</button>`;
+  $('#viewDlg').showModal();
+}
+function showTab(t) {
+  $('#tabChat').setAttribute('aria-pressed', t === 'chat');
+  $('#tabGal').setAttribute('aria-pressed', t === 'gal');
+  $('#chat').hidden = t !== 'chat';
+  $('#gal').hidden = t !== 'gal';
+  $('#foot').hidden = t !== 'chat';
+  if (t === 'gal') renderGallery();
+}
+function setMode(m) { mode = m; renderModes(); }
+
+/* ---------- settings ---------- */
+function openSettings() {
+  $('#key').value = key();
+  fillSelect($('#imgModel'), IMG_MODELS, ls.get('imgModel', IMG_MODELS[0][0]));
+  fillSelect($('#vidModel'), VID_MODELS, vidModel());
+  $('#customImg').value = ls.get('customImg', '');
+  $('#setDlg').showModal();
+}
+
+/* ---------- events ---------- */
+$('#modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
+$('#ratio').onchange = () => ls.set(mode === 'vid' ? 'vratio' : 'iratio', $('#ratio').value);
+$('#addImg').onclick = () => $('#file').click();
+$('#file').onchange = async e => {
+  for (const f of [...e.target.files].slice(0, 3)) {
+    try { atts.push(await fileToAtt(f)); } catch (err) { toast(err.message); }
+  }
+  atts = atts.slice(-3);
+  e.target.value = '';
+  if (mode === 'img') setMode('edit');
+  renderAtts();
+};
+$('#att').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { atts.splice(+b.dataset.i, 1); renderAtts(); } };
+$('#prompt').oninput = autoGrow;
+$('#prompt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); send(); } };
+$('#send').onclick = send;
+function send() {
+  const p = $('#prompt').value.trim();
+  const imgs = atts.slice();
+  if (!key()) { openSettings(); toast('خاصك تحط المفتاح ديال API أولاً'); return; }
+  if (!p && !imgs.length) { toast('كتب شي وصف'); return; }
+  if (mode === 'edit' && !imgs.length) { toast('زيد صورة باش نبدل فيها'); $('#file').click(); return; }
+  if (busy) return;
+  $('#prompt').value = ''; autoGrow(); atts = []; renderAtts();
+  run(p, imgs, mode);
+}
+$('#ideas').onclick = e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const x = IDEAS[+b.dataset.i];
+  setMode(x[1]); $('#prompt').value = x[2]; autoGrow(); $('#prompt').focus();
+  if (x[1] === 'edit' && !atts.length) $('#file').click();
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a][data-id]'); if (b) act(b.dataset.a, b.dataset.id);
+  const o = e.target.closest('[data-open]'); if (o) openView(o.dataset.open);
+});
+$('#tabChat').onclick = () => showTab('chat');
+$('#tabGal').onclick = () => showTab('gal');
+$('#setBtn').onclick = openSettings;
+$('#setCancel').onclick = () => $('#setDlg').close();
+$('#setForm').onsubmit = () => {
+  ls.set('key', $('#key').value.trim());
+  ls.set('imgModel', $('#imgModel').value);
+  ls.set('vidModel', $('#vidModel').value);
+  ls.set('customImg', $('#customImg').value.trim());
+  toast('تسجل ✅');
+};
+$('#clearAll').onclick = async () => {
+  if ($('#clearAll').dataset.sure !== '1') { $('#clearAll').dataset.sure = '1'; $('#clearAll').textContent = 'متأكد؟ ورك مرة أخرى'; return; }
+  await dbDo('readwrite', s => s.clear()).catch(() => {});
+  cache.clear(); $('#clearAll').dataset.sure = ''; $('#clearAll').textContent = 'مسح الأرشيف كامل';
+  toast('الأرشيف تمسح'); renderGallery();
+};
+$('#viewDlg').onclick = e => { if (e.target === $('#viewDlg')) $('#viewDlg').close(); };
+$('#newBtn').onclick = () => { $('#feed').innerHTML = ''; $('#hero').hidden = false; atts = []; renderAtts(); setMode('img'); showTab('chat'); };
+
+renderModes(); renderIdeas(); renderAtts();
+if (!key()) setTimeout(openSettings, 400);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
