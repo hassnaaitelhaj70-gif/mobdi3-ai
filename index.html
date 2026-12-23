@@ -40,6 +40,7 @@ header h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:
 .ib svg{width:22px;height:22px}
 nav{display:flex;gap:6px;padding:0 14px 8px}
 nav button{flex:1;height:40px;border-radius:999px;background:var(--soft);font-weight:500;color:var(--mute)}
+nav a{flex:1;height:40px;border-radius:999px;background:var(--soft);font-weight:500;color:var(--mute);display:grid;place-items:center;text-decoration:none}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:8px 14px 16px}
 .hero{padding:22px 4px 8px}
@@ -125,6 +126,7 @@ dialog::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(3px)}
 <nav>
   <button id="tabChat" aria-pressed="true">الإبداع</button>
   <button id="tabGal" aria-pressed="false">الأرشيف</button>
+  <a href="qissa.html">القصص</a>
 </nav>
 
 <main>
@@ -606,6 +608,14 @@ $('#viewDlg').onclick = e => { if (e.target === $('#viewDlg')) $('#viewDlg').clo
 $('#newBtn').onclick = () => { $('#feed').innerHTML = ''; $('#hero').hidden = false; atts = []; renderAtts(); setMode('img'); showTab('chat'); };
 
 renderModes(); renderIdeas(); renderAtts();
+try { // prompt sent from qissa.html
+  const d = JSON.parse(ls.get('draft', 'null'));
+  if (d) {
+    localStorage.removeItem('draft');
+    setMode(d.mode === 'vid' ? 'vid' : 'img');
+    $('#ratio').value = d.ratio; $('#prompt').value = d.prompt; autoGrow();
+  }
+} catch {}
 if (!key()) setTimeout(openSettings, 400);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

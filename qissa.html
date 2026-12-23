@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مُبدع القصص</title>
+<meta name="claude:search" content="Story and screenplay writing studio in Moroccan Darija for AI-made series and short films. Pick genres (drama, horror, romance, suspense, betrayal, marriage problems), get story ideas, then a full series with characters, episodes, cliffhangers, scene scripts, and image and video prompts. Has a hashtag trend search and a library with film posters. Dark burgundy cinema look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="أفكار وسيناريوهات ديال مسلسلات وأفلام بالدارجة المغربية، حلقة بحلقة.">
+<meta name="theme-color" content="#2b0713">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2b0713;--deep:#1d040c;--card:#430f20;--line:#74283d;--ink:#fff1e8;--mute:#e0b3ab;--hot:#57e0cf;--on:#07302b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:24px}p{margin:0;max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--hot)}
+button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--hot);color:var(--on);border-color:var(--hot);font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:var(--hot)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+header{background:var(--deep)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:8px}
+header h1{font-size:28px;flex:1 0 auto}
+nav{display:flex;gap:2px}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;padding-inline:12px}
+nav button[aria-current=page]{border-color:var(--hot);color:var(--hot)}
+main{padding-block:28px 72px}
+main>section{display:grid;gap:28px}
+.home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+form,.stackv{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0}legend,label>span{padding:0;font-weight:500;display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips b{display:flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;font-weight:500}
+.chips input:checked+b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+b{outline:3px solid var(--hot);outline-offset:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+select,textarea,input[type=text],input[type=password]{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:10px 12px;font-size:16px}
+textarea{resize:vertical;min-height:88px}
+.mute{color:var(--mute)}small,.small{font-size:14px}
+.poster{position:relative;display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:var(--deep);text-align:start}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster span{position:absolute;inset:auto 0 0;padding:70px 18px 16px;background:linear-gradient(transparent,#1d040cee 60%);color:#fff1e8}
+.poster strong{display:block;font:400 clamp(26px,3.4vw,46px)/1.1 Lalezar,sans-serif}
+.home .poster{max-height:640px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.idea,.scene,.panel{background:var(--card);border-radius:8px;padding:20px;display:grid;gap:12px;align-content:start}
+.idea button{justify-self:start;margin-top:4px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.shelf .poster strong{font-size:28px}
+.top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+dl{margin:0;display:grid;gap:6px}dt{color:var(--mute);font-size:14px}dd{margin:0}
+.ep{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px}
+.ep>i{font:400 46px/1 Lalezar,sans-serif;color:var(--hot)}
+.ep>div{display:grid;gap:10px}
+.cliff{background:var(--hot);color:var(--on);padding:10px 14px;border-radius:6px;font-weight:500}
+.scenes{display:grid;gap:14px}
+.scene{background:var(--deep)}
+.line{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px}.line b{color:var(--hot)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--hot)}
+.prompt{direction:ltr;text-align:left;background:var(--bg);padding:12px;border-radius:6px;font-size:14px;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:grid;grid-template-columns:28px minmax(0,1.1fr) minmax(0,2fr) auto;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-block:10px}
+.tag input{width:22px;height:22px;accent-color:var(--hot)}.tag label{font-weight:700;overflow-wrap:anywhere}
+.tag nav{gap:12px}.tag a{padding-block:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;border-top:1px solid var(--line);padding-block:12px}
+#busy{position:sticky;top:0;z-index:5;background:var(--hot);color:var(--on)}
+#busy .wrap{display:flex;align-items:center;gap:14px;padding-block:8px}#busy p{flex:1}#busy button{border-color:var(--on)}
+#err{background:#ffd9d2;color:#4d0a10}#err .wrap{display:flex;gap:14px;align-items:center;padding-block:10px}#err p{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}#err button{border-color:#4d0a10}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9;width:max-content;max-width:92vw}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:24px;width:min(520px,92vw)}dialog::backdrop{background:#000a}
+@media(max-width:800px){.home,.ideas,.top{grid-template-columns:minmax(0,1fr)}.top .poster{max-width:220px}.home .poster{aspect-ratio:1}main{padding-top:20px}}
+@media(max-width:560px){header h1{flex-basis:100%}header nav{width:100%}header nav button{flex:1;padding-inline:4px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three label:first-child{grid-column:1/-1}.ep{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:0}.tag{grid-template-columns:28px minmax(0,1fr)}.tag>:nth-child(n+3){grid-column:2}.pair{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shelf .poster strong{font-size:22px}.shelf .poster span{padding:40px 10px 10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>مُبدع القصص</h1>
+  <nav aria-label="الأقسام">
+    <button data-view="new">قصة جديدة</button><button data-view="trend">الهاشتاغات</button><button data-view="library">المكتبة</button>
+  </nav>
+  <span class="acts" id="appLinks" hidden><a class="btn" href="index.html">الصور والفيديو</a><button data-do="key">المفتاح</button></span>
+</div></header>
+<div id="busy" role="status" hidden><div class="wrap"><p id="busyText"></p><button data-do="stop">حبس</button></div></div>
+<div id="err" role="alert" hidden><div class="wrap"><p id="errText"></p><button data-do="retry">عاود</button><button data-do="closeErr">سد</button></div></div>
+
+<main class="wrap">
+  <section id="v-new">
+    <div class="home">
+      <form id="form">
+        <h2>شنو نكتبو اليوم؟</h2>
+        <fieldset><legend>النوع (تقدر تخلط بيناتهم)</legend><div class="chips" id="genres"></div></fieldset>
+        <div class="three">
+          <label><span>الشكل</span><select id="format"><option value="short">حلقات قصار، تيك توك (1–2 دقايق)</option><option value="long">حلقات يوتيوب (6–8 دقايق)</option><option value="film">فيلم قصير</option></select></label>
+          <label><span>عدد الحلقات</span><select id="count"><option>5</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></label>
+          <label><span>الستايل</span><select id="style"><option value="turkish">دراما تركية</option><option value="netflix">تشويق ديال نتفليكس</option><option value="moroccan">واقعي مغربي</option></select></label>
+        </div>
+        <label><span>عندك فكرة؟ (اختياري)</span><textarea id="idea" maxlength="1500" placeholder="مثلاً: مرا كتكتشف بلي راجلها كيخلص كرا ديال دار أخرى…"></textarea></label>
+        <button class="go">عطيني 4 أفكار</button>
+      </form>
+      <div class="stackv" id="sample"></div>
+    </div>
+    <div id="ideas" class="ideas" aria-live="polite"></div>
+  </section>
+
+  <section id="v-trend" hidden>
+    <div class="stackv">
+      <h2>الهاشتاغات لي خدامين</h2>
+      <p>البحث كيقلب فالويب على هاشتاغات ومواضيع ديال القصص بالذكاء الاصطناعي. الأرقام كتبدل كل نهار: ورك على الرابط ديال كل هاشتاغ وشوف العدد الحقيقي قبل ما تنشر.</p>
+      <div class="acts"><button class="go" data-do="trend">قلب على الجديد دابا</button><button data-do="copyTags">نسخ لي مختارين</button></div>
+    </div>
+    <div id="tags"></div>
+    <div id="themes" class="ideas"></div>
+    <div id="sources"></div>
+  </section>
+
+  <section id="v-library" hidden><h2>المكتبة ديالك</h2><p class="mute" id="where"></p><div id="shelf" class="shelf"></div></section>
+  <section id="v-series" hidden></section>
+</main>
+
+<dialog id="keyDlg"><form id="keyForm" class="stackv">
+  <h3>مفتاح Gemini</h3>
+  <p>باش التطبيق يكتب ليك القصص خاصو مفتاح من <a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a>. كيتسجل غير فهاد الجهاز وكيتصيفط غير لـ Google.</p>
+  <label><span>المفتاح</span><input type="password" id="apiKey" autocomplete="off"></label>
+  <label><span>الموديل (خليه خاوي باش يختار بوحدو)</span><input type="text" id="textModel" dir="ltr" placeholder="gemini-helium"></label>
+  <div class="acts"><button class="go">سجل</button><button type="button" data-do="closeKey">رجوع</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = x => Array.isArray(x) ? x : [];
+const ls = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}, del(k){try{localStorage.removeItem(k)}catch{}}};
+const inClaude = !!window.claude?.use;
+const cap = name => inClaude ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+const sampleReady = cap('sample');
+
+const GENRES = ['دراما','تشويق','خيانة','مشاكل الزواج','رومانسي','رعب','انتقام','أسرار العائلة','جريمة','كوميديا سوداء'];
+const STYLES = {
+  turkish: 'the emotional register of successful Turkish family dramas: big feelings, family honour and class conflict, long looks, secrets revealed at the worst moment',
+  netflix: 'the pacing of premium streaming thrillers: cold open, morally grey characters, layered mystery, information released slowly',
+  moroccan: 'grounded Moroccan social realism: ordinary neighbourhoods, money pressure, family and neighbours, truthful small details'
+};
+const FORMATS = {
+  short: {label:'مسلسل قصير', unit:'الحلقة', scenes:'5 to 6', len:'60 to 120 seconds, vertical 9:16', ratio:'vertical 9:16'},
+  long: {label:'مسلسل يوتيوب', unit:'الحلقة', scenes:'8 to 10', len:'6 to 8 minutes, 16:9', ratio:'horizontal 16:9'},
+  film: {label:'فيلم قصير', unit:'الجزء', scenes:'6 to 8', len:'about 4 minutes per part, 16:9', ratio:'horizontal 16:9'}
+};
+
+/* ---------- المثال ---------- */
+const EXAMPLE = {
+  id:'example', t:0, title:'الساروت', genres:['خيانة','تشويق','أسرار العائلة'], format:'short', style:'turkish',
+  logline:'سلمى كتلقى فجيب راجلها ساروت ديال دار ما كتعرفهاش. ملي كتقلب على مول الكرا، كتلقى السمية لي فالعقد هي سميتها هي.',
+  synopsis:'يوسف كيخلص كرا ديال دار مخبية من نهار مات خوه كريم فحادثة، ليلة العرس ديالو مع سلمى. سلمى كتسحابها خيانة، ولكن المرا لي ساكنة تما هي حنان، الأرملة ديال كريم، لي العائلة قالت بلي سافرات. كل باب كتحلو سلمى كيقربها من السؤال الحقيقي: شكون كان سايق ديك الليلة، وعلاش الورث ديال كريم خرج بتوقيع مزور باسمها؟',
+  twist:'لالة زهور، أم يوسف، هي لي كانت سايقة ديك الليلة. يوسف هز الذنب عليها، وهي استعملات سمية سلمى فالكرا وفالورث باش إلا تفضحات القضية تطيح فيها العروسة.',
+  characters:[
+    {name:'سلمى',age:'31',role:'البطلة، خياطة فسلا',want:'تعرف الحقيقة بلا ما تخسر بنتها',secret:'كانت شافت لالة زهور راجعة بوحدها ليلة العرس وسكتات',look:'Moroccan woman, 31, oval face, dark brown wavy hair tied low, small scar on left eyebrow, olive green djellaba'},
+    {name:'يوسف',age:'36',role:'الراجل ديالها، مقاول صغير',want:'يحمي مو وما يخسرش مراتو',secret:'عارف شكون كان سايق وساكت 7 سنين',look:'Moroccan man, 36, short black beard, tired eyes, broad shoulders, grey wool jacket over white shirt'},
+    {name:'لالة زهور',age:'62',role:'الحماة',want:'السمية ديال العائلة تبقى نقية',secret:'هي لي كانت سايقة، وهي لي زورات التوقيع',look:'Moroccan woman, 62, sharp cheekbones, cream silk headscarf, burgundy velvet kaftan, heavy gold bracelet'},
+    {name:'حنان',age:'29',role:'الأرملة ديال كريم',want:'حق ولدها فالورث',secret:'عندها التليفون ديال كريم من ليلة الحادثة',look:'Moroccan woman, 29, pale thin face, short black hair, oversized navy cardigan, wedding ring on a neck chain'}],
+  episodes:[
+    {title:'سميتي فالعقد',opening:'سلمى كتخوي جيوب الفيستة قبل الصابون، وكيطيح ساروت مربوط بخيط حمر.',summary:'يوسف كيكذب ويقول الساروت ديال الشانطي. سلمى كتلقى وصل ديال الكرا، وكتمشي للعنوان وهي حالفة تفضحو.',turn:'العقد باسم سلمى، وبتوقيع كيشبه لتوقيعها.',cliff:'الباب كيتحل من الداخل، وطفل عندو 8 سنين كيقول ليها: «بابا يوسف جا معاك؟»'},
+    {title:'الأرملة لي سافرات',opening:'سلمى واقفة قدام حنان، المرا لي قالو ليها راها ففرنسا.',summary:'حنان كتشرح بلي الولد ديال كريم، ماشي ديال يوسف. سلمى كتفهم بلي الخيانة ماشي فالحب، ولكن فالكذوب. ملي حنان كتسولها شنو شافت ليلة العرس، سلمى كتبدل الهضرة.',turn:'حنان ما عارفاش بلي الورث ديال راجلها تباع.',cliff:'حنان كتوري ليها ورقة التنازل: الشاهدة لي موقعة هي سلمى.'},
+    {title:'عشا ديال العائلة',opening:'لالة زهور كتفرق اللحم، وسلمى كتحط الساروت وسط الطبلة.',summary:'يوسف كيعتارف بالكرا وكيرفض يهضر على الورق. لالة زهور كتهدد سلمى ببنتها.',turn:'لالة زهور عارفة لون الخيط ديال الساروت قبل ما تشوفو.',cliff:'حنان كتصيفط أوديو من تليفون كريم: صوت ديال مرا كتغوت «كريم، شد الفولان!»'},
+    {title:'ليلة العرس',opening:'فيديو العرس، وسلمى كتوقف على ثانية وحدة: الكرسي ديال لالة زهور خاوي.',summary:'سلمى كترتب الساعات بالتصاور ديال العرس. يوسف كان كيشطح معاها فالوقت ديال الحادثة، يعني اعتارف بحاجة ما دارهاش.',turn:'يوسف كيحمي شي واحد.',cliff:'فآخر تصويرة، لالة زهور راجعة من باب الكراج بلا الدملج ديالها.'},
+    {title:'الدملج',opening:'حنان كتحل الصندوق ديال كريم: الدملج مهرس وسط حوايجو.',summary:'سلمى وحنان كيتافقو يخليو لالة زهور تهضر بوحدها. يوسف كيعرف الخطة وخاصو يختار بين مو ومراتو.',turn:'يوسف كيعطي لسلمى النسخة الأصلية ديال التنازل.',cliff:'لالة زهور كتهز بنت سلمى من المدرسة وكتسد تليفونها.'},
+    {title:'لي سكت حتى هو سايق',opening:'لالة زهور فالطوموبيل مع الطفلة، فنفس الطريق ديال الحادثة.',summary:'يوسف كيوصل ليها وكيرفض يكذب مرة أخرى. الطفلة سالمة، ولالة زهور كتعتارف قدام حنان. الورث كيرجع لمواليه.',turn:'سلمى كتعتارف بلي حتى هي شافت وسكتات.',cliff:'سلمى كترجع ليوسف الساروت: «هاد المرة، الباب أنا لي كنسدو.»'}],
+  seeds:[
+    {clue:'الدملج ما كاينش فتصاور آخر العرس (الحلقة 4)',payoff:'كيبان مهرس فحوايج كريم (الحلقة 5)'},
+    {clue:'لالة زهور عرفات لون الخيط (الحلقة 3)',payoff:'هي لي كرات الدار بسمية سلمى (الحلقة 6)'},
+    {clue:'سلمى كتبدل الهضرة على ليلة العرس (الحلقة 2)',payoff:'كانت شافت لالة زهور راجعة بوحدها (الحلقة 6)'}],
+  hashtags:['#aidrama','#aiseries','#shortdrama','#قصص_مغربية','#دراما_مغربية']
+};
+EXAMPLE.episodes[0].script = {
+  scenes:[
+    {place:'بيت الصابون، دار سلمى',time:'الصباح',action:'سلمى كتخوي جيوب فيستة يوسف. ساروت كيطيح فالزليج. كتهزو: خيط حمر مربوط فيه، ورقم 14.',dialogue:[{who:'سلمى',line:'14؟ حنا ساكنين ف 6…'}],image:'Close-up, Moroccan woman, 31, oval face, dark brown wavy hair tied low, small scar on left eyebrow, olive green djellaba, holding an old brass key with a red thread, tiled laundry room, cold morning window light, photorealistic cinematic still, vertical 9:16, no text',video:'Key falls in slow motion onto zellige tiles, camera follows it down, the woman’s hand enters frame and picks it up, she slowly turns the tag to read number 14, shallow depth of field, 8 seconds',sound:'صوت الساروت فالزليج، ومن بعد سكات'},
+    {place:'الكوزينة',time:'الفطور',action:'سلمى كتحط أتاي قدام يوسف، والساروت حدا الكاس. يدو كتوقف فالهوا.',dialogue:[{who:'سلمى',line:'لقيت هادا فالفيستة ديالك.'},{who:'يوسف',line:'آه… ديال الشانطي. عطيه ليا.'},{who:'سلمى',line:'الشانطي ولا فيه الباب؟ البارح قلتي ليا باقي غير الساس.'}],image:'Moroccan man, 36, short black beard, tired eyes, broad shoulders, grey wool jacket over white shirt, frozen with a tea glass halfway to his mouth, brass key with red thread on the table, modest Moroccan kitchen, warm side light, photorealistic, vertical 9:16, no text',video:'Slow push-in on the man as his smile fades, his eyes drop to the key, his fingers close over it too quickly, steam rising from mint tea, 8 seconds',sound:'صوت البراد، والمكانة ديال الحيط'},
+    {place:'الصالون',time:'الظهر',action:'سلمى كتقلب فالمجر. كتلقى وصل ديال الكرا مطوي فوسط الكتاب ديال الضمانة. كتقرا العنوان، وكتلبس الجلابة.',dialogue:[{who:'سلمى',line:'سبع سنين… سبع سنين وأنا كنحسب معاك فلوس الضو.'}],image:'Moroccan woman, 31, oval face, dark brown wavy hair tied low, small scar on left eyebrow, olive green djellaba, kneeling by an open drawer reading a folded receipt, traditional Moroccan salon, dusty noon light, photorealistic, vertical 9:16, no text',video:'Handheld camera over her shoulder as she unfolds the paper, rack focus from the receipt to her face, her breathing quickens, 8 seconds',sound:'نفس مقطوع، وموسيقى خفيفة كتطلع'},
+    {place:'مكتب الكرا',time:'العصر',action:'مول المكتب كيدور ليها العقد بلا اهتمام. صبعها كيهبط حتى للسمية، وكيوقف.',dialogue:[{who:'سلمى',line:'بغيت نعرف شكون كاري هاد الدار.'},{who:'مول المكتب',line:'واش كتضحكي معايا ألالة؟ هاد التوقيع ماشي ديالك؟'}],image:'Extreme close-up of a finger stopping on a signature on a rental contract, reflection of a shocked Moroccan woman in olive green djellaba on the glass desk, small estate office, fluorescent light, photorealistic, vertical 9:16, no text',video:'Finger slides down the contract and stops, fast tilt up to her face, sound drops out, slight dolly zoom, 8 seconds',sound:'كلشي كيتقطع، غير دقات القلب'},
+    {place:'الدروج، قدام الباب 14',time:'المغرب',action:'سلمى كتقرب الساروت من القفل. قبل ما يدخل، الباب كيتحل من الداخل. طفل عندو 8 سنين كيشوف وراها.',dialogue:[{who:'الطفل',line:'بابا يوسف جا معاك؟'}],image:'Low angle in a dim stairwell, door number 14 half open with warm light spilling out, small Moroccan boy, 8, looking up, silhouette of a woman in olive green djellaba holding a key, suspenseful, photorealistic, vertical 9:16, no text',video:'Key approaches the lock, door opens by itself, warm light crosses her face, camera lowers to reveal the child, hold on her frozen expression, cut to black, 8 seconds',sound:'صرير الباب، ومن بعد سكات كامل'}],
+  caption:'لقات ساروت فجيب راجلها… والدار مكرية بسميتها هي. شنو كنتي غادي ديري فبلاصتها؟',
+  hashtags:['#aidrama','#aiseries','#shortdrama','#قصص_مغربية','#دراما_مغربية']
+};
+
+/* ---------- الهاشتاغات ديال البداية ---------- */
+const SEEN = 'بان فصفحات تيك توك ديال مسلسلات الذكاء الاصطناعي، بحث دجنبر 2026';
+const GUESS = 'اقتراح بالعربية، شوف العدد قبل ما تستعملو';
+const BASE_TAGS = [
+  ['#aidrama',SEEN],['#aiseries',SEEN],['#shortdrama',SEEN],['#microdrama',SEEN],['#aistorytelling',SEEN],['#aimovie',SEEN],['#aifilm',SEEN],['#verticalseries',SEEN],
+  ['#قصص_مغربية',GUESS],['#دراما_مغربية',GUESS],['#مسلسلات_مغربية',GUESS],['#خيانة_زوجية',GUESS]
+].map(([tag,why]) => ({tag,why}));
+
+/* ---------- الحالة ---------- */
+let view = 'new', cur = null, openEp = -1, ideas = [], ideaCfg = null, issues = null;
+let trend = null, picked = new Set(BASE_TAGS.slice(0,3).map(x => x.tag));
+try { trend = JSON.parse(ls.get('q:trend')) } catch {}
+const lib = new Map([['example', EXAMPLE]]);
+
+/* ---------- التخزين ---------- */
+let col = null, colReady = null;
+function initStore() {
+  colReady = (async () => {
+    if (inClaude) {
+      const [db, user] = await Promise.all([cap('db'), cap('user')]);
+      const uid = db && user && await user.id().catch(() => null);
+      if (uid) {
+        col = db.collection('data/users/' + uid);
+        const snap = await col.get();
+        for (const d of snap.docs) add(d.data().json);
+      }
+    }
+    if (!col) for (const id of JSON.parse(ls.get('q:ids') || '[]')) add(ls.get('q:s:' + id));
+  })().catch(e => { console.warn(e); }).then(() => { if (view === 'library') draw(); });
+}
+function add(json) { try { const s = JSON.parse(json); if (s?.id && (!lib.has(s.id) || lib.get(s.id).t < s.t)) lib.set(s.id, s) } catch {} }
+async function save(s) {
+  s.t = Date.now(); lib.set(s.id, s);
+  await colReady;
+  const json = JSON.stringify(s);
+  try {
+    if (col) await col.doc(s.id).set({json});
+    else {
+      if (!ls.set('q:s:' + s.id, json)) throw 0;
+      ls.set('q:ids', JSON.stringify([...new Set([...JSON.parse(ls.get('q:ids') || '[]'), s.id])]));
+    }
+  } catch { toast('ما قدرناش نسجلو القصة. نسخها دابا باش ما تضيعش.') }
+}
+async function removeSeries(id) {
+  await colReady;
+  if (col) await col.doc(id).delete();
+  else { ls.del('q:s:' + id); ls.set('q:ids', JSON.stringify(JSON.parse(ls.get('q:ids') || '[]').filter(x => x !== id))) }
+  lib.delete(id);
+  if (id === 'example') lib.set(id, EXAMPLE);
+}
+
+/* ---------- الذكاء الاصطناعي ---------- */
+const GAPI = 'https://generativelanguage.googleapis.com/v1beta/models/';
+const TEXT_MODELS = ['gemini-helium','gemini-flash-latest','gemini-3.6-flash'];
+async function gemini(prompt, web, signal) {
+  const key = (ls.get('key') || '').trim(), own = (ls.get('textModel') || '').trim();
+  const body = {contents:[{role:'user',parts:[{text:prompt}]}]};
+  if (web) body.tools = [{google_search:{}}]; else body.generationConfig = {responseMimeType:'application/json'};
+  const models = own ? [own] : TEXT_MODELS;
+  for (const [i, m] of models.entries()) {
+    const r = await fetch(GAPI + encodeURIComponent(m) + ':generateContent', {method:'POST', signal, headers:{'x-goog-api-key':key,'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 404 && i < models.length - 1) continue;
+    if (!r.ok) {
+      const msg = j.error?.message || r.statusText;
+      if (/API key/i.test(msg)) throw Error('المفتاح ماشي صحيح. ورك على «المفتاح» وبدلو.');
+      if (r.status === 429) throw Error('وصلتي للحد ديال الاستعمال فـ Google. تسنى شوية وعاود.');
+      if (r.status === 404) throw Error('هاد الموديل ما كاينش. خوي خانة الموديل من «المفتاح».');
+      throw Error('خطأ من Google (' + r.status + '): ' + msg);
+    }
+    const c = j.candidates?.[0];
+    const text = arr(c?.content?.parts).filter(p => p.text && !p.thought).map(p => p.text).join('');
+    if (!text) throw Error('الموديل ما جاوبش (' + (j.promptFeedback?.blockReason || c?.finishReason || 'خاوي') + '). بدل الفكرة وعاود.');
+    return {text, truncated:c.finishReason === 'MAX_TOKENS', sources:arr(c.groundingMetadata?.groundingChunks).map(x => x.web && {url:x.web.uri, title:x.web.title}).filter(Boolean)};
+  }
+}
+function parse(text) {
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  try { return JSON.parse(text.slice(a, b + 1)) }
+  catch { try { return JSON.parse(text.slice(a, b + 1).replace(/,\s*([}\]])/g, '$1')) } catch { throw Error('الجواب جا مخربق وما قدرناش نقراوه. عاود مرة أخرى.') } }
+}
+let job = null, again = null;
+async function ask(label, prompt, {web = false, tier = 'default'} = {}, done) {
+  if (job) return toast('كاينة خدمة غادية. تسناها ولا حبسها.');
+  if (!inClaude && !(ls.get('key') || '').trim()) { toast('خاص المفتاح أولاً'); return openKey() }
+  const me = job = new AbortController(), t0 = Date.now(); let n = 0;
+  again = () => ask(label, prompt, {web, tier}, done);
+  $('err').hidden = true; $('busy').hidden = false;
+  const tick = () => $('busyText').textContent = `${label} ${Math.round((Date.now() - t0) / 1000)} ثانية${n ? `، ${n} حرف مكتوب` : ''}`;
+  tick(); const timer = setInterval(tick, 1000); lock();
+  try {
+    let r;
+    if (inClaude) {
+      const sample = await sampleReady;
+      if (!sample) throw Error('الذكاء الاصطناعي ما متاحش هنا. دخل للحساب ديالك فـ Claude وعاود حل الصفحة.');
+      if (web && !(await sample.limits()).webSearch) throw Error('البحث فالويب ما متاحش فهاد الحساب. خدم باللائحة لي لتحت وتأكد منها بالروابط.');
+      const o = {signal:me.signal, modelTier:tier, onText:({text}) => n = text.length};
+      if (web) o.webSearch = true;
+      r = await sample(prompt, o);
+    } else r = await gemini(prompt, web, me.signal);
+    if (me.signal.aborted) return;
+    if (r.truncated) throw Error('الجواب تقطع حيت طويل. نقص عدد الحلقات ولا عاود.');
+    await done(parse(r.text), arr(r.sources));
+  } catch (e) {
+    if (me.signal.aborted) return;
+    const m = {not_granted:'خاصك توافق على استعمال Claude باش يكتب ليك.', rate_limited:'وصلتي للحد ديال الاستعمال. تسنى شوية وعاود.'}[e?.code]
+      || (e instanceof TypeError ? 'وقع مشكل فالاتصال. شوف الأنترنيت وعاود.' : e?.message) || 'وقع شي مشكل. عاود.';
+    $('errText').textContent = m; $('err').hidden = false;
+  } finally { clearInterval(timer); if (job === me) { job = null; $('busy').hidden = true; lock() } }
+}
+function lock() { document.querySelectorAll('[data-ai],#form .go').forEach(b => b.disabled = !!job) }
+
+const RULES = `You are the head writer of a professional series writers' room. Write every story text in natural spoken Moroccan Darija in Arabic script, the way people really talk in Morocco (not Modern Standard Arabic, not Egyptian or Levantine). Dialogue is short, with subtext: people hide, dodge and hint.
+Craft rules:
+- Logic first. Every event is caused by a character's choice; link events with "so" or "but", never "and then". No coincidence solves a problem. No amnesia, evil twins, or dead people returning.
+- Every twist is prepared by at least one clue shown earlier. Characters only know what they could have learned on screen.
+- The antagonist has an understandable motive. The lead makes mistakes that cost something.
+- Each episode opens inside the conflict in the first 3 seconds, reverses the situation once, and ends on a cliffhanger that the next episode really answers.
+- Original story only: never copy the plot, names or characters of an existing show, or use real people.
+- All characters in romantic plots are adults. Nothing sexually explicit, no gore, no glorified abuse. No mocking of a religion, region or ethnicity.
+Reply with one valid JSON object only, no markdown. Never put a double quote character inside a text value: use « » instead.`;
+const cfgText = c => `Genres: ${c.genres.join('، ')}. Form: ${FORMATS[c.format].label}, ${c.count} ${c.format === 'film' ? 'parts' : 'episodes'}, each ${FORMATS[c.format].len}. Tone: ${STYLES[c.style]}. It will be produced with AI image and video tools, so prefer few characters and few locations.`;
+const bible = s => JSON.stringify({title:s.title,logline:s.logline,synopsis:s.synopsis,twist:s.twist,characters:s.characters,episodes:s.episodes.map((e,i) => ({n:i+1,title:e.title,opening:e.opening,summary:e.summary,turn:e.turn,cliff:e.cliff})),seeds:s.seeds});
+
+function readForm() {
+  const f = $('format').value;
+  return {genres:[...document.querySelectorAll('#genres input:checked')].map(x => x.value), format:f, count:f === 'film' ? 3 : +$('count').value, style:$('style').value, idea:$('idea').value.trim()};
+}
+function makeIdeas() {
+  const c = readForm();
+  if (!c.genres.length) return toast('ختار نوع واحد على الأقل');
+  ask('كنقلبو على أفكار…', `${RULES}\n\n${cfgText(c)}\n${c.idea ? `Build all ideas around the user's own idea: <idea>${c.idea}</idea>` : 'Surprise the user.'}
+Give 4 clearly different ideas: different worlds, leads and central questions. JSON: {"ideas":[{"title":"short memorable title","logline":"2 sentences: who, what they discover, what is at stake","hook":"the first 3 seconds the viewer sees","twist":"the big reveal, and why it is logical","why":"one sentence: why viewers will want the next episode"}]}`, {},
+  j => { ideas = arr(j.ideas).slice(0,4); ideaCfg = c; if (!ideas.length) throw Error('ما خرجات حتى فكرة. عاود.'); drawIdeas(); if (view === 'new') $('ideas').scrollIntoView({behavior:'smooth'}) });
+}
+function build(i) {
+  const c = ideaCfg, x = ideas[i];
+  ask('كنبنيو القصة، الشخصيات والحلقات…', `${RULES}\n\n${cfgText(c)}\nDevelop this idea into a complete plan: ${JSON.stringify(x)}
+Before answering, check the plan silently for plot holes and fix them. JSON:
+{"title":"","logline":"","synopsis":"4 to 6 sentences","twist":"","characters":[{"name":"","age":"","role":"","want":"","secret":"","look":"ENGLISH, fixed visual description to reuse in every image prompt: age, face, hair, clothes, one distinctive mark"}],"episodes":[{"title":"","opening":"","summary":"2 to 3 sentences","turn":"","cliff":""}],"seeds":[{"clue":"clue and its episode number","payoff":"payoff and its episode number"}],"hashtags":["5 to 7 hashtags"]}
+Exactly ${c.count} episodes, 3 to 5 characters, 3 to 5 seeds. The last episode closes the story; its cliff is the final image. ${tagHint()}`, {tier:'complex'},
+  async j => {
+    if (arr(j.episodes).length < 1 || arr(j.characters).length < 1) throw Error('القصة جات ناقصة. عاود.');
+    const s = {id:'s' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), title:j.title || x.title, logline:j.logline, synopsis:j.synopsis, twist:j.twist, characters:arr(j.characters), episodes:arr(j.episodes), seeds:arr(j.seeds), hashtags:arr(j.hashtags).map(String), genres:c.genres, format:c.format, style:c.style};
+    await save(s); openSeries(s.id);
+  });
+}
+const tagHint = () => picked.size ? `Hashtags the user picked; use those that fit: ${[...picked].join(' ')}.` : '';
+function writeEp(i) {
+  const s = cur, f = FORMATS[s.format], prev = s.episodes[i-1]?.script;
+  ask(`كنكتبو ${f.unit} ${i+1}…`, `${RULES}\n\nTone: ${STYLES[s.style] || STYLES.turkish}.\nSeries plan: ${bible(s)}
+${prev ? `Last two scenes of the previous episode, continue from them: ${JSON.stringify(arr(prev.scenes).slice(-2).map(({place,time,action,dialogue}) => ({place,time,action,dialogue})))}` : ''}
+Write the full shooting script of episode ${i+1}. Length ${f.len}, ${f.scenes} scenes. Follow its opening, turn and cliff exactly, plant the clues that belong to it, and do not reveal later secrets. JSON:
+{"scenes":[{"place":"","time":"","action":"what we see, 1 to 3 sentences","dialogue":[{"who":"","line":""}],"image":"ENGLISH image prompt: shot size, the exact look text of each visible character, place, light, photorealistic cinematic still, ${f.ratio}, no text","video":"ENGLISH 8 second video prompt: camera move, character action, mood","sound":""}],"caption":"post caption in Darija ending with a question to viewers","hashtags":["5 to 8"]}
+${tagHint()}`, {},
+  async j => {
+    if (!arr(j.scenes).length) throw Error('الحلقة جات خاوية. عاود.');
+    const next = {...s, episodes:s.episodes.map((e,k) => k === i ? {...e, script:{scenes:arr(j.scenes), caption:j.caption, hashtags:arr(j.hashtags).map(String)}} : e)};
+    await adopt(s, next, i);
+  });
+}
+async function adopt(old, next, ep) {
+  const here = view === 'series' && cur?.id === old.id;
+  if (here) { cur = next; if (ep != null) openEp = ep }
+  await save(next);
+  if (here) { draw(); if (ep != null) $('ep' + ep)?.scrollIntoView({block:'start'}) } else toast('سالينا. كتلقاها فالمكتبة.');
+}
+function checkLogic() {
+  const s = cur;
+  ask('كنراجعو المنطق ديال القصة…', `${RULES}\n\nAct as a strict script doctor. Series plan: ${bible(s)}
+Find real problems only: plot holes, unmotivated choices, twists without a clue, knowledge a character could not have, cliffhangers never answered, weak episodes. Then rewrite the episodes to fix them, keeping the same number and order. JSON:
+{"issues":[{"problem":"in Darija, name the episode","fix":"in Darija"}],"episodes":[{"title":"","opening":"","summary":"","turn":"","cliff":""}],"seeds":[{"clue":"","payoff":""}]}
+If there is no real problem, return an empty issues array and the same episodes.`, {tier:'complex'},
+  j => { issues = {id:s.id, list:arr(j.issues), episodes:arr(j.episodes), seeds:arr(j.seeds)}; if (view === 'series' && cur?.id === s.id) { draw(); $('logic')?.scrollIntoView() } else toast('المراجعة سالات. حل القصة باش تشوفها.') });
+}
+function searchTrend() {
+  const day = new Date().toLocaleDateString('en-CA');
+  ask('كنقلبو فالويب على الترند…', `Today is ${day}. Search the web for what is working right now for AI-generated drama series and stories on TikTok, YouTube Shorts and Instagram Reels, especially Moroccan Darija and Arabic content, plus popular Turkish and streaming drama themes. Run several searches (English, French, Arabic).
+Reply with one valid JSON object only. Text in Moroccan Darija, Arabic script; use « » instead of double quotes inside text.
+{"hashtags":[{"tag":"#...","why":"what the source actually shows about it; if you found no figure, say so"}],"themes":[{"title":"","why":"the evidence for it","idea":"an original story idea in 2 sentences for a Moroccan audience"}]}
+12 to 16 hashtags that really appeared in your results, mixing Arabic and English, and 4 themes. Never invent view counts, and never claim that a hashtag guarantees success.`, {web:true},
+  (j, src) => {
+    const tags = arr(j.hashtags).map(x => ({tag:'#' + String(x.tag ?? '').replace(/[#\s]/g,''), why:x.why})).filter(x => x.tag.length > 1);
+    if (!tags.length) throw Error('ما لقينا والو جديد. عاود من بعد.');
+    trend = {day, tags, themes:arr(j.themes), src:src.slice(0,12)};
+    ls.set('q:trend', JSON.stringify(trend)); picked = new Set(tags.slice(0,5).map(x => x.tag)); if (view === 'trend') draw();
+  });
+}
+
+/* ---------- الرسم ---------- */
+function art(s) {
+  const g = arr(s.genres).join(' '), pal = /رعب/.test(g) ? ['#12312f','#b9f2d8','#04100f'] : /رومانسي/.test(g) ? ['#c2374f','#ffd9c4','#3a0716'] : /جريمة|انتقام/.test(g) ? ['#8a1c1c','#ffcf9e','#1d0505'] : ['#8d1f43','#8ff0e2','#22040e'];
+  const [a,l,d] = pal, trio = /خيانة|زواج/.test(g), two = trio || /رومانسي/.test(g);
+  const fig = (x,y,k,c) => `<path transform="translate(${x} ${y}) scale(${k})" fill="${c}" d="M0-92c-15 0-20 13-19 26 1 9-3 14-12 20C-44-38-46-10-50 40H50C46-10 44-38 31-46 22-52 18-57 19-66 20-79 15-92 0-92Z"/>`;
+  const star = (x,y) => `<path transform="translate(${x} ${y})" d="M0-13 4-4 13 0 4 4 0 13-4 4-13 0-4-4Z M-9-9H9V9H-9Z" fill="none" stroke="${l}" stroke-opacity=".35"/>`;
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${a}" d="M0 0H300V400H0Z"/>${[20,55,90,125,160,195,230,265].map(x => star(x+8,22)+star(x+8,52)).join('')}
+  <path fill="${d}" d="M72 330V196C40 150 62 88 150 66c88 22 110 84 78 130v134Z"/><path fill="${l}" d="M88 330V192C62 154 78 102 150 84c72 18 88 70 62 108v138Z"/>
+  <path fill="${d}" d="M0 330H300V400H0Z"/><path fill="${l}" opacity=".5" d="M88 330H212L268 400H32Z"/>
+  ${two ? fig(119,306,.6,d) + fig(181,306,.66,d) : fig(150,300,.8,d)}${two ? `<path fill="${d}" d="M84 330H222L250 400H50Z" opacity=".75"/>` : `<path fill="${d}" d="M102 330H198L222 400H78Z" opacity=".75"/>`}
+  ${trio ? `<g stroke="${a}" stroke-width="2">${fig(268,330,1.5,d)}</g>` : /رعب/.test(g) ? `<g fill="${l}"><circle cx="34" cy="246" r="3"/><circle cx="48" cy="246" r="3"/></g>` : ''}</svg>`;
+}
+const poster = s => `<button class="poster" data-do="open" data-id="${esc(s.id)}">${art(s)}<span><strong>${esc(s.title)}</strong><small>${esc(arr(s.genres).slice(0,3).join('، '))}${s.id === 'example' ? ' · مثال' : ''}</small></span></button>`;
+
+function drawIdeas() {
+  $('ideas').innerHTML = ideas.map((x,i) => `<article class="idea"><h3>${esc(x.title)}</h3><p>${esc(x.logline)}</p><dl><dt>أول 3 ثواني</dt><dd>${esc(x.hook)}</dd><dt>علاش غادي يتفرجو</dt><dd>${esc(x.why)}</dd></dl><details><summary>شوف التويست</summary><p>${esc(x.twist)}</p></details><button class="go" data-ai data-do="build" data-i="${i}">صاوب القصة كاملة</button></article>`).join('');
+}
+const LINKS = t => { const q = encodeURIComponent(t.slice(1)); return `<nav><a target="_blank" rel="noopener" href="https://www.tiktok.com/tag/${q}">تيك توك</a><a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/${q}/">إنستا</a><a target="_blank" rel="noopener" href="https://www.youtube.com/hashtag/${q}">يوتيوب</a></nav>` };
+function drawTrend() {
+  $('tags').innerHTML = `<p class="mute small">${trend ? 'آخر بحث: ' + esc(trend.day) : 'لائحة ديال البداية. دير بحث جديد باش تتحدث.'} لي مختارين كيدخلو فالحلقات لي كتكتب.</p>` +
+    (trend?.tags || BASE_TAGS).map((x,i) => `<div class="tag"><input type="checkbox" id="tag${i}" data-tag="${esc(x.tag)}" ${picked.has(x.tag) ? 'checked' : ''}><label for="tag${i}"><bdi>${esc(x.tag)}</bdi></label><span class="small">${esc(x.why)}</span>${LINKS(x.tag)}</div>`).join('');
+  $('themes').innerHTML = arr(trend?.themes).map((x,i) => `<article class="idea"><h3>${esc(x.title)}</h3><p class="mute">${esc(x.why)}</p><p>${esc(x.idea)}</p><button data-do="theme" data-i="${i}">كتب على هاد الموضوع</button></article>`).join('');
+  const src = arr(trend?.src).filter(x => /^https:\/\//.test(x.url));
+  $('sources').innerHTML = src.length ? `<h3>المصادر</h3>${src.map(x => `<p><a target="_blank" rel="noopener" href="${esc(x.url)}">${esc(x.title || x.url)}</a></p>`).join('')}` : '';
+}
+function sceneHtml(x, i, k) {
+  const p = (kind, name) => x[kind] ? `<b class="small">${name}</b><p class="prompt">${esc(x[kind])}</p><div class="acts"><button data-do="copyPrompt" data-i="${i}" data-k="${k}" data-kind="${kind}">نسخ</button>${inClaude ? '' : `<button data-do="make" data-i="${i}" data-k="${k}" data-kind="${kind}">صاوبها فمُبدع</button>`}</div>` : '';
+  return `<article class="scene"><h3>${esc(x.place)}، ${esc(x.time)}</h3><p>${esc(x.action)}</p>${arr(x.dialogue).map(d => `<div class="line"><b>${esc(d.who)}</b><span>${esc(d.line)}</span></div>`).join('')}${x.sound ? `<p class="mute small">الصوت: ${esc(x.sound)}</p>` : ''}<details><summary>البرومبت ديال الصورة والفيديو</summary>${p('image','الصورة')}${p('video','الفيديو')}</details></article>`;
+}
+function drawSeries() {
+  const s = cur, f = FORMATS[s.format], done = s.episodes.filter(e => e.script).length, rev = issues?.id === s.id ? issues : null;
+  $('v-series').innerHTML = `
+  <div class="top">${poster(s).replace('<button','<div').replace(/data-do="open" data-id="[^"]*"/,'').replace(/<\/button>$/,'</div>')}
+    <div class="stackv"><h2>${esc(s.title)}</h2><p><b>${esc(s.logline)}</b></p><p>${esc(s.synopsis)}</p>
+      <p class="mute">${f.label}، ${s.episodes.length} ${f.unit === 'الجزء' ? 'أجزاء' : 'حلقات'}، مكتوب منها ${done}</p>
+      <div class="acts"><button data-ai data-do="logic">راجع المنطق</button><button data-do="copyAll">نسخ كلشي</button>${inClaude ? '' : '<button data-do="download">حمّل ملف</button>'}${s.id === 'example' && !s.t ? '' : '<button data-do="del">مسح</button>'}</div>
+      <details><summary>التويست الكبير (سر ديال الكاتب)</summary><p>${esc(s.twist)}</p></details></div></div>
+  ${rev ? `<div class="panel" id="logic"><h3>${rev.list.length ? 'شنو خاصو يتصلح' : 'القصة منطقية، ما لقينا حتى ثقبة'}</h3>${rev.list.map(x => `<div class="pair"><span>${esc(x.problem)}</span><span><b>الحل:</b> ${esc(x.fix)}</span></div>`).join('')}<div class="acts">${rev.list.length && rev.episodes.length === s.episodes.length ? '<button class="go" data-ai data-do="applyFix">طبق التصليحات</button>' : ''}<button data-do="closeFix">سد</button></div>${rev.list.length && done ? '<p class="small mute">الحلقات لي مكتوبين غادي يبقاو كيما هوما. عاود كتبهم من بعد التصليح.</p>' : ''}</div>` : ''}
+  <div class="stackv"><h2>الشخصيات</h2><div class="cast">${s.characters.map(c => `<article class="panel"><h3>${esc(c.name)}، ${esc(c.age)}</h3><p>${esc(c.role)}</p><dl><dt>شنو باغي</dt><dd>${esc(c.want)}</dd><dt>السر</dt><dd>${esc(c.secret)}</dd></dl><details><summary>الشكل ديالو للصور</summary><p class="prompt">${esc(c.look)}</p></details></article>`).join('')}</div></div>
+  <div><h2>${f.unit === 'الجزء' ? 'الأجزاء' : 'الحلقات'}</h2>${s.episodes.map((e,i) => `<article class="ep" id="ep${i}"><i>${i+1}</i><div><h3>${esc(e.title)}</h3><p><b>البداية:</b> ${esc(e.opening)}</p><p>${esc(e.summary)}</p><p><b>القلبة:</b> ${esc(e.turn)}</p><p class="cliff">${i === s.episodes.length-1 ? 'آخر لقطة' : 'التشويق'}: ${esc(e.cliff)}</p>
+    <div class="acts">${e.script ? `<button data-do="toggle" data-i="${i}" aria-expanded="${openEp === i}">${openEp === i ? 'سد السيناريو' : 'قرا السيناريو'}</button><button data-do="copyEp" data-i="${i}">نسخ السيناريو</button><button data-ai data-do="write" data-i="${i}">عاود كتبها</button>` : `<button class="go" data-ai data-do="write" data-i="${i}">كتب السيناريو</button>`}</div>
+    ${e.script && openEp === i ? `<div class="scenes">${e.script.scenes.map((x,k) => sceneHtml(x,i,k)).join('')}<div class="panel"><h3>النشر</h3><p>${esc(e.script.caption)}</p><p><bdi>${esc(arr(e.script.hashtags).join(' '))}</bdi></p><div class="acts"><button data-do="copyPost" data-i="${i}">نسخ النص والهاشتاغات</button></div><p class="small mute">فعل خانة «محتوى مصاوب بالذكاء الاصطناعي» ملي تنشر.</p></div></div>` : ''}</div></article>`).join('')}</div>
+  <div><h2>المنطق ديال القصة</h2>${arr(s.seeds).map(x => `<div class="pair"><span><b>الإشارة:</b> ${esc(x.clue)}</span><span><b>الجواب:</b> ${esc(x.payoff)}</span></div>`).join('')}</div>`;
+}
+function draw() {
+  for (const v of ['new','trend','library','series']) $('v-' + v).hidden = v !== view;
+  document.querySelectorAll('header nav button').forEach(b => b.dataset.view === view ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  if (view === 'trend') drawTrend();
+  if (view === 'library') { $('shelf').innerHTML = [...lib.values()].sort((a,b) => b.t - a.t).map(poster).join(''); $('where').textContent = col ? 'القصص مسجلين فالحساب ديالك.' : 'القصص مسجلين فهاد الجهاز فقط. نسخ لي مهم عندك.' }
+  if (view === 'series') drawSeries();
+  lock();
+}
+function go(v) { view = v; draw(); scrollTo(0,0) }
+function openSeries(id) { cur = lib.get(id); if (!cur) return go('library'); openEp = cur.episodes[0]?.script ? 0 : -1; go('series') }
+
+/* ---------- النسخ ---------- */
+const epText = (s,i) => { const e = s.episodes[i], c = e.script, u = FORMATS[s.format].unit; return `${u} ${i+1}: ${e.title}\nالبداية: ${e.opening}\n${e.summary}\nالقلبة: ${e.turn}\nالتشويق: ${e.cliff}\n` + (c ? '\n' + c.scenes.map((x,k) => `المشهد ${k+1}: ${x.place}، ${x.time}\n${x.action}\n${arr(x.dialogue).map(d => `${d.who}: ${d.line}`).join('\n')}\nالصوت: ${x.sound || ''}\nIMAGE: ${x.image || ''}\nVIDEO: ${x.video || ''}`).join('\n\n') + `\n\n${c.caption || ''}\n${arr(c.hashtags).join(' ')}\n` : '') };
+const allText = s => `${s.title}\n${s.logline}\n\n${s.synopsis}\n\nالتويست: ${s.twist}\n\nالشخصيات\n${s.characters.map(c => `${c.name} (${c.age}): ${c.role}. باغي: ${c.want}. السر: ${c.secret}\n${c.look}`).join('\n\n')}\n\n${s.episodes.map((_,i) => epText(s,i)).join('\n--------\n')}`;
+async function copy(t) { try { await navigator.clipboard.writeText(t); toast('تنسخ') } catch { toast('المتصفح ما خلاناش ننسخو. حدد النص ونسخو بيدك.') } }
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 3000) }
+function openKey() { $('apiKey').value = ls.get('key') || ''; $('textModel').value = ls.get('textModel') || ''; $('keyDlg').showModal() }
+
+/* ---------- الأحداث ---------- */
+const DO = {
+  key:openKey, closeKey:() => $('keyDlg').close(), closeErr:() => $('err').hidden = true, retry:() => again?.(),
+  stop:() => { job?.abort(); job = null; $('busy').hidden = true; lock() },
+  open:d => openSeries(d.id), build:d => build(+d.i), write:d => writeEp(+d.i), logic:checkLogic, trend:searchTrend,
+  toggle:d => { openEp = openEp === +d.i ? -1 : +d.i; draw() },
+  closeFix:() => { issues = null; draw() },
+  applyFix:async () => { const s = cur, r = issues; issues = null; await adopt(s, {...s, seeds:r.seeds.length ? r.seeds : s.seeds, episodes:s.episodes.map((e,i) => ({...r.episodes[i], script:e.script}))}); toast('التصليحات تطبقو') },
+  del:async (d,b) => {
+    if (job) return toast('كاينة خدمة غادية. تسناها ولا حبسها.');
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ مسح نهائي'; return }
+    try { await removeSeries(cur.id); go('library'); toast('تمسحات') } catch { toast('ما قدرناش نمسحو. عاود.') } },
+  copyAll:() => copy(allText(cur)), copyEp:d => copy(epText(cur,+d.i)),
+  copyPost:d => { const c = cur.episodes[d.i].script; copy(`${c.caption || ''}\n\n${arr(c.hashtags).join(' ')}`) },
+  copyPrompt:d => copy(cur.episodes[d.i].script.scenes[d.k][d.kind]),
+  make:d => { ls.set('draft', JSON.stringify({mode:d.kind === 'video' ? 'vid' : 'img', prompt:cur.episodes[d.i].script.scenes[d.k][d.kind], ratio:cur.format === 'short' ? '9:16' : '16:9'})); location.href = 'index.html' },
+  copyTags:() => picked.size ? copy([...picked].join(' ')) : toast('ختار شي هاشتاغ أولاً'),
+  theme:d => { const x = trend.themes[d.i]; $('idea').value = `${x.title}: ${x.idea}`; go('new'); $('idea').focus() },
+  download:() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + allText(cur)], {type:'text/plain;charset=utf-8'})); a.download = String(cur.title).replace(/[\\/:*?"<>|]/g,'') + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do],[data-view]'); if (!b || b.disabled) return;
+  if (b.dataset.view) go(b.dataset.view); else DO[b.dataset.do]?.(b.dataset, b);
+});
+$('tags').addEventListener('change', e => { const t = e.target.dataset.tag; if (t) e.target.checked ? picked.add(t) : picked.delete(t) });
+$('form').addEventListener('submit', e => { e.preventDefault(); makeIdeas() });
+$('format').addEventListener('change', syncCount);
+function syncCount() { $('count').disabled = $('format').value === 'film' }
+$('keyForm').addEventListener('submit', e => { e.preventDefault(); const ok = ls.set('key', $('apiKey').value.trim()); ls.set('textModel', $('textModel').value.trim()); $('keyDlg').close(); toast(ok ? 'تسجل' : 'المتصفح ما خلاناش نسجلو المفتاح') });
+
+/* ---------- البداية ---------- */
+function start(d = {}) {
+  const c = d.form || {genres:['خيانة','تشويق','مشاكل الزواج'],format:'short',count:6,style:'turkish',idea:''};
+  $('genres').innerHTML = GENRES.map((g,i) => `<label><input type="checkbox" id="g${i}" value="${g}" ${c.genres.includes(g) ? 'checked' : ''}><b>${g}</b></label>`).join('');
+  $('format').value = c.format; $('count').value = d.n || 6; $('style').value = c.style; $('idea').value = c.idea; syncCount();
+  $('sample').innerHTML = poster(EXAMPLE) + `<p>${esc(EXAMPLE.logline)} <span class="mute">ورك على البوستر باش تشوف مثال كامل.</span></p>`;
+  if (arr(d.ideas).length) { ideas = d.ideas; ideaCfg = d.ideaCfg; drawIdeas() }
+  if (d.picked) picked = new Set(d.picked);
+  $('appLinks').hidden = inClaude;
+  if (d.cur) { cur = d.cur; openEp = d.openEp; lib.set(cur.id, cur) }
+  view = d.view || 'new'; draw(); initStore();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({form:readForm(), n:$('count').value, ideas, ideaCfg, picked:[...picked], view, cur, openEp}));
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
